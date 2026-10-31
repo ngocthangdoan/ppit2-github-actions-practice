@@ -3,7 +3,13 @@ name: Week 2 - Jobs and Steps
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
   workflow_dispatch:
 
 jobs:
@@ -31,4 +37,3 @@ jobs:
 
       - name: Verify README file
         run: test -f README.md && echo "README file exists"
-
