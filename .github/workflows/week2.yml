@@ -30,3 +30,13 @@ jobs:
 
       - name: Step 2 - List files
         run: Get-ChildItem | Sort-Object Name
+    
+  job-three:
+    name: Third Job - Final Check
+    needs: [job-one, job-two]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Final confirmation
+        run: echo "Both Ubuntu and Windows jobs completed successfully!"
+
