@@ -1,39 +1,32 @@
 
-name: Week 2 - Jobs and Steps
+name: Week 2 - Multiple Jobs
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  prepare:
+  job-one:
+    name: First Job - Ubuntu
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Step 1 - Checkout repository
         uses: actions/checkout@v4
 
-      - name: Preparation message
-        run: echo "Preparing the project"
+      - name: Step 2 - Show environment variables
+        run: env | sort
 
-      - name: Check repository files
-        run: ls -la
+  job-two:
+    name: Second Job - Windows
+    runs-on: windows-latest
 
-  verify:
-    needs: prepare
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Step 1 - Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verification message
-        run: echo "Checking the project"
-
-      - name: Verify README file
-        run: test -f README.md && echo "README file exists"
+      - name: Step 2 - List files
+        run: Get-ChildItem | Sort-Object Name
