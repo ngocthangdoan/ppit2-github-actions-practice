@@ -23,8 +23,12 @@ jobs:
     needs: prepare
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Verification message
         run: echo "Checking the project"
 
       - name: Verify README file
         run: test -f README.md && echo "README file exists"
+
