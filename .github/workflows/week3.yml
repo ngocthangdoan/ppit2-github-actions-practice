@@ -9,9 +9,16 @@ jobs:
     name: Practice GitHub Actions
     runs-on: ubuntu-latest
 
-    steps:
+    steps:      
       - name: Step 1 - Checkout repository
         uses: actions/checkout@v4
-
+        with:
+          ref: main
+          path: project-files      
       - name: Step 2 - List repository files
-        run: ls -la
+        run: |
+          echo "Current directory:"
+          ls -la
+          echo "Files inside project-files:"
+          ls -la project-files
+
