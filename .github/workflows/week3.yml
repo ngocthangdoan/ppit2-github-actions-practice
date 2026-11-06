@@ -29,6 +29,20 @@ jobs:
           LEARNING_WEEK: Week-3
         run: |
           echo "Project: $PROJECT_NAME"
+
+      
+      - name: Step 4 - Use GitHub secret
+        env:
+          TEST_SECRET: ${{ secrets.PPIT2_TEST_SECRET }}
+        run: |
+          if [ -n "$TEST_SECRET" ]; then
+            echo "GitHub secret was loaded successfully."
+          else
+            echo "GitHub secret is missing."
+            exit 1
+          fi
+
+          
           echo "Role: $STUDENT_ROLE"
           echo "Learning: $LEARNING_WEEK"
 
