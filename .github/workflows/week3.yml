@@ -1,0 +1,17 @@
+
+name: Week 3 - Using GitHub Actions
+
+on:
+  workflow_dispatch:
+
+jobs:
+  practice-actions:
+    name: Practice GitHub Actions
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Step 2 - List repository files
+        run: ls -la
