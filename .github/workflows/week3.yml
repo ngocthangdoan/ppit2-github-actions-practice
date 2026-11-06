@@ -21,4 +21,14 @@ jobs:
           ls -la
           echo "Files inside project-files:"
           ls -la project-files
+    
+      - name: Step 3 - Use environment variables
+        env:
+          PROJECT_NAME: PPIT2-GitHub-Actions
+          STUDENT_ROLE: Web-Developer
+          LEARNING_WEEK: Week-3
+        run: |
+          echo "Project: $PROJECT_NAME"
+          echo "Role: $STUDENT_ROLE"
+          echo "Learning: $LEARNING_WEEK"
 
