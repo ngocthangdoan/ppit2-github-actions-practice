@@ -1,7 +1,9 @@
 
-const projectName = "PPIT 2 - GitHub Actions";
-const student = "Web Programming Student";
+const { getProjectInfo } = require("./project");
 
-console.log("Project:", projectName);
-console.log("Student:", student);
-console.log("Week 4 JavaScript project runs successfully!");
+const info = getProjectInfo();
+
+console.log("Project:", info.project);
+console.log("Student:", info.student);
+console.log(info.message);
+
