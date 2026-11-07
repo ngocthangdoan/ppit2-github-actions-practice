@@ -1,6 +1,8 @@
 
 # PPIT 2 - GitHub Actions Practice
 
+[![Week 6 - Final CI/CD Pipeline](https://github.com/ngocthangdoan/ppit2-github-actions-practice/actions/workflows/week6.yml/badge.svg)](https://github.com/ngocthangdoan/ppit2-github-actions-practice/actions/workflows/week6.yml)
+
 ## Project Overview
 
 This project is part of my PPIT 2 professional development
